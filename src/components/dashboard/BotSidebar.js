@@ -101,3 +101,4 @@ function BotSidebar({ bots, setBots, selectedBotId, setSelectedBotId, setCurrent
   );
 }
 export default BotSidebar;
+

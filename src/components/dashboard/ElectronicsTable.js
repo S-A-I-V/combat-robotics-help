@@ -106,8 +106,6 @@ function ElectronicsTable({ bot, setBots, bots }) {
         </table>
       </div>
 
-      {/* Buttons with right padding to prevent cutting off the border outline */}
-      {/* Adjust pr-value (e.g., pr-4, pr-6, pr-8) to control right padding */}
       <div className="mt-4 flex justify-end space-x-3 pt-2 pr-6">
         <button
           onClick={handleClearRows}
@@ -133,3 +131,4 @@ function ElectronicsTable({ bot, setBots, bots }) {
 }
 
 export default ElectronicsTable;
+

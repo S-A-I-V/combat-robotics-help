@@ -1,5 +1,6 @@
 import React from 'react';
-import './header.css'; // <--- This line is correct for Header.js
+import '../../styles/header.css';
+
 
 function Header() {
   return (
@@ -14,10 +15,9 @@ function Header() {
         <button className="py-2 px-4 rounded-full bg-white bg-opacity-20 hover:bg-opacity-30 transition duration-300">Dashboard</button>
         <button className="py-2 px-4 rounded-full bg-white bg-opacity-20 hover:bg-opacity-30 transition duration-300">Settings</button>
       </nav>
-      {/* You could add more spark elements here if you want more control, or use more pseudo-elements */}
-      {/* <div className="spark-2"></div> */}
     </header>
   );
 }
 
-export default Header;  
+export default Header;
+

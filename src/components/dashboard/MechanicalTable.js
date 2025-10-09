@@ -167,8 +167,6 @@ function MechanicalTable({ bot, setBots, bots }) {
           </div>
         </div>
       </div>
-      {/* Buttons with right padding to prevent cutting off the border outline */}
-      {/* Adjust pr-value (e.g., pr-4, pr-6, pr-8) to control right padding */}
       <div className="mt-0 flex justify-end space-x-3 py-4 pr-6">
         <button
           onClick={handleClearRows}
@@ -194,3 +192,4 @@ function MechanicalTable({ bot, setBots, bots }) {
 }
 
 export default MechanicalTable;
+
