@@ -106,7 +106,7 @@ function ElectronicsTable({ bot, setBots, bots }) {
         </table>
       </div>
 
-      <div className="mt-4 flex justify-end space-x-3 pt-2 pr-6">
+      <div className="mt-4 flex justify-end space-x-3 pt-2 pr-6 mb-2">
         <button
           onClick={handleClearRows}
           className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 transition duration-150"

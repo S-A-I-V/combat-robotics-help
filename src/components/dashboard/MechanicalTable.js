@@ -55,7 +55,7 @@ function MechanicalTable({ bot, setBots, bots }) {
   return (
     <div className="flex-1 flex flex-col h-full overflow-hidden">
       <h3 className="text-2xl font-semibold mb-4 text-gray-800">Mechanical Components</h3>
-      <div className="flex-1 flex flex-col lg:flex-row gap-6 h-full overflow-hidden">
+      <div className="flex-1 flex flex-col lg:flex-row gap-6 h-full overflow-hidden mb-2">
         {/* Fixed Height Table Container with Scroll */}
         <div className="flex-1 overflow-x-auto overflow-y-auto rounded-lg shadow-lg border border-gray-200">
           <table className="min-w-full divide-y divide-gray-200">
@@ -167,7 +167,7 @@ function MechanicalTable({ bot, setBots, bots }) {
           </div>
         </div>
       </div>
-      <div className="mt-0 flex justify-end space-x-3 py-4 pr-6">
+      <div className="mt-0 flex justify-end space-x-3 mb-2 pr-6">
         <button
           onClick={handleClearRows}
           className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 transition duration-150"

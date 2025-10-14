@@ -1,19 +1,41 @@
 import React from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import HomeIcon from '@mui/icons-material/Home';
+import DashboardIcon from '@mui/icons-material/Dashboard';
+import SettingsIcon from '@mui/icons-material/Settings';
 import '../../styles/header.css';
 
-
 function Header() {
+  const location = useLocation();
+
+  const getLinkClass = (path) => {
+    return location.pathname === path
+      ? 'bg-white bg-opacity-30'
+      : 'bg-white bg-opacity-20 hover:bg-opacity-30';
+  };
+
   return (
     <header className="bg-gradient-to-r from-blue-600 to-purple-700 text-white p-4 shadow-lg flex items-center justify-between rounded-b-lg header-fiery-bg">
-      <div className="flex items-center">
+      <Link to="/" className="flex items-center space-x-3">
+        <HomeIcon sx={{ fontSize: 32 }} />
         <h1 className="text-3xl font-bold tracking-wide">Bot Help</h1>
-        <svg className="w-8 h-8 ml-3 text-white" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-          <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM7 9a1 1 0 100-2 1 1 0 000 2zm7-1a1 1 0 11-2 0 1 1 0 012 0zm-.464 5.535a1 1 0 10-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd"></path>
-        </svg>
-      </div>
-      <nav className="space-x-4">
-        <button className="py-2 px-4 rounded-full bg-white bg-opacity-20 hover:bg-opacity-30 transition duration-300">Dashboard</button>
-        <button className="py-2 px-4 rounded-full bg-white bg-opacity-20 hover:bg-opacity-30 transition duration-300">Settings</button>
+      </Link>
+      <nav className="flex items-center space-x-4">
+        <Link 
+          to="/dashboard" 
+          className={`flex items-center space-x-2 py-2 px-4 rounded-full transition duration-300 ${getLinkClass('/dashboard')}`}
+        >
+          <DashboardIcon />
+          <span>Dashboard</span>
+        </Link>
+        {/* Assuming you will create a /settings route later */}
+        <Link 
+          to="/settings" 
+          className={`flex items-center space-x-2 py-2 px-4 rounded-full transition duration-300 ${getLinkClass('/settings')}`}
+        >
+          <SettingsIcon />
+          <span>Settings</span>
+        </Link>
       </nav>
     </header>
   );
