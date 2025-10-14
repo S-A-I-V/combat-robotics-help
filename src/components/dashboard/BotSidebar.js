@@ -1,44 +1,17 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import ConfirmationModal from '../common/ConfirmationModal'; // We'll reuse this
 
-// A self-contained confirmation modal component
-const ConfirmationModal = ({ isOpen, onClose, onConfirm }) => {
-  if (!isOpen) return null;
-
-  return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex justify-center items-center" aria-modal="true" role="dialog">
-      <div className="bg-white p-8 rounded-lg shadow-xl max-w-sm w-full">
-        <h3 className="text-xl font-bold text-gray-900 mb-4">Confirm Deletion</h3>
-        <p className="text-gray-600 mb-6">Are you sure you want to delete all bots? This action cannot be undone.</p>
-        <div className="flex justify-end space-x-4">
-          <button
-            onClick={onClose}
-            className="px-4 py-2 rounded-md text-gray-700 bg-gray-200 hover:bg-gray-300 transition focus:outline-none focus:ring-2 focus:ring-gray-400"
-          >
-            Cancel
-          </button>
-          <button
-            onClick={onConfirm}
-            className="px-4 py-2 rounded-md text-white bg-red-600 hover:bg-red-700 transition focus:outline-none focus:ring-2 focus:ring-red-500"
-          >
-            Delete All
-          </button>
-        </div>
-      </div>
-    </div>
-  );
-};
-
-
-// It now receives setSelectedBotId and selectedBotId from the MainLayout
 function BotSidebar({ bots, setBots, selectedBotId, setSelectedBotId }) {
   const [editingBotId, setEditingBotId] = useState(null);
   const [isConfirmModalOpen, setIsConfirmModalOpen] = useState(false);
+  // State to track which bot to delete. If null, it means "delete all".
+  const [botToDelete, setBotToDelete] = useState(null);
   const navigate = useNavigate();
 
   const handleSelectBot = (botId) => {
     setSelectedBotId(botId);
-    navigate('/bot'); // Navigate to the generic /bot page
+    navigate('/bot');
   };
 
   const addBot = () => {
@@ -50,7 +23,7 @@ function BotSidebar({ bots, setBots, selectedBotId, setSelectedBotId }) {
       mechanical: [{ id: 'm1', name: '', material: '', qty: '', weight: '' }],
     };
     setBots([...bots, newBot]);
-    handleSelectBot(newBotId); // Select the new bot and navigate
+    handleSelectBot(newBotId);
   };
 
   const handleBotNameChange = (e, botId) => {
@@ -60,32 +33,55 @@ function BotSidebar({ bots, setBots, selectedBotId, setSelectedBotId }) {
     setBots(updatedBots);
   };
 
-  const handleDeleteBot = (e, botIdToDelete) => {
-    e.stopPropagation(); // Prevent the parent button's onClick from firing
+  // --- New Logic for Deletion ---
 
-    setBots(currentBots => currentBots.filter(bot => bot.id !== botIdToDelete));
+  // Opens the modal for a single bot deletion
+  const triggerSingleDelete = (e, bot) => {
+    e.stopPropagation();
+    setBotToDelete(bot);
+    setIsConfirmModalOpen(true);
+  };
+  
+  // Opens the modal for deleting all bots
+  const triggerDeleteAll = () => {
+    setBotToDelete(null); // Ensure no specific bot is targeted
+    setIsConfirmModalOpen(true);
+  };
 
-    // If the currently viewed bot is the one being deleted, navigate home
-    if (selectedBotId === botIdToDelete) {
+  // The single function that handles the confirmation action
+  const handleConfirmDeletion = () => {
+    if (botToDelete) {
+      // Logic for deleting a single bot
+      setBots(currentBots => currentBots.filter(bot => bot.id !== botToDelete.id));
+      if (selectedBotId === botToDelete.id) {
+        setSelectedBotId(null);
+        navigate('/');
+      }
+    } else {
+      // Logic for deleting all bots
+      setBots([]);
       setSelectedBotId(null);
       navigate('/');
     }
+    closeModal();
   };
-  
-  const handleConfirmDeleteAll = () => {
-    setBots([]);
-    setSelectedBotId(null);
+
+  const closeModal = () => {
     setIsConfirmModalOpen(false);
-    navigate('/');
+    setBotToDelete(null);
   };
 
   return (
     <>
       <ConfirmationModal
         isOpen={isConfirmModalOpen}
-        onClose={() => setIsConfirmModalOpen(false)}
-        onConfirm={handleConfirmDeleteAll}
-      />
+        onClose={closeModal}
+        onConfirm={handleConfirmDeletion}
+        title={botToDelete ? `Delete "${botToDelete.name}"?` : 'Delete All Bots?'}
+      >
+        <p>This action cannot be undone.</p>
+      </ConfirmationModal>
+      
       <aside className="w-64 bg-white p-6 border-r border-gray-200 shadow-md flex flex-col rounded-tr-lg">
         <h2 className="text-xl font-semibold mb-4 text-gray-800">Your Bots</h2>
         <div className="flex-1 overflow-y-auto pr-2">
@@ -122,7 +118,7 @@ function BotSidebar({ bots, setBots, selectedBotId, setSelectedBotId }) {
                     >
                       <span>{bot.name}</span>
                       <button
-                        onClick={(e) => handleDeleteBot(e, bot.id)}
+                        onClick={(e) => triggerSingleDelete(e, bot)}
                         className="p-1 rounded-full text-gray-400 hover:bg-red-100 hover:text-red-600 opacity-0 group-hover:opacity-100 transition-opacity duration-200"
                         aria-label={`Delete ${bot.name}`}
                       >
@@ -135,11 +131,10 @@ function BotSidebar({ bots, setBots, selectedBotId, setSelectedBotId }) {
             </ul>
           )}
         </div>
-         {/* This entire div will now only render if there is at least one bot */}
          {bots.length > 0 && (
             <div className="mt-6 flex justify-center items-center space-x-4">
                 <button
-                  onClick={() => setIsConfirmModalOpen(true)}
+                  onClick={triggerDeleteAll}
                   className="p-3 bg-red-500 text-white rounded-full shadow-lg hover:bg-red-600 transition duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-red-400"
                   aria-label="Delete all bots"
                 >
