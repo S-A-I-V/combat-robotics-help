@@ -4,7 +4,6 @@ import Header from '../components/layout/Header';
 import BotSidebar from '../components/dashboard/BotSidebar';
 
 function MainLayout() {
-  // --- State is now managed here in the layout ---
   const [bots, setBots] = useState(() => {
     try {
       const savedBots = sessionStorage.getItem('bots');
@@ -19,7 +18,6 @@ function MainLayout() {
     return sessionStorage.getItem('selectedBotId') || null;
   });
 
-  // --- Effects to save data to sessionStorage ---
   useEffect(() => {
     sessionStorage.setItem('bots', JSON.stringify(bots));
   }, [bots]);
@@ -32,18 +30,34 @@ function MainLayout() {
     }
   }, [selectedBotId]);
 
+  // This function now creates a new bot with the stats template property
+  const addBot = () => {
+    const newBotId = Date.now().toString();
+    const newBot = {
+      id: newBotId,
+      name: `New Bot ${bots.length + 1}`,
+      electronics: [{ id: 'e1', name: '', link: '', qty: '', comments: '' }],
+      mechanical: [{ id: 'm1', name: '', material: '', qty: '', weight: '' }],
+      // Each new bot gets a default (or empty) URL for its sheet.
+      // In the future, you could have a settings page to set a master template URL here.
+      statsSheetUrl: "" 
+    };
+    setBots(currentBots => [...currentBots, newBot]);
+    // Return the new ID so the sidebar knows which bot page to navigate to
+    return newBotId;
+  };
+
   return (
     <div className="h-screen bg-gray-100 font-inter flex flex-col overflow-hidden">
       <Header />
       <div className="flex flex-1 overflow-hidden">
-        {/* The sidebar is now part of the main layout, preventing duplication. */}
         <BotSidebar
           bots={bots}
-          setBots={setBots}
+          setBots={setBots} // Passed for delete and rename operations
+          addBot={addBot} // Pass the new creation function
           selectedBotId={selectedBotId}
           setSelectedBotId={setSelectedBotId}
         />
-        {/* The Outlet will render either HomePage or BotPage, passing the data they need. */}
         <Outlet context={{ bots, setBots, selectedBotId }} />
       </div>
     </div>

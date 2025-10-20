@@ -1,5 +1,6 @@
 import React from 'react';
 import { PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+import TableActions from '../common/TableActions'; // Import the new component
 
 function MechanicalTable({ bot, setBots, bots }) {
   const handleCellChange = (e, rowId, field) => {
@@ -54,8 +55,8 @@ function MechanicalTable({ bot, setBots, bots }) {
 
   return (
     <div className="flex-1 flex flex-col h-full overflow-hidden">
-      <h3 className="text-2xl font-semibold mb-4 text-gray-800">Mechanical Components</h3>
-      <div className="flex-1 flex flex-col lg:flex-row gap-6 h-full overflow-hidden mb-2">
+      {/* <h3 className="text-2xl font-semibold mb-4 text-gray-800">Mechanical Components</h3> */}
+      <div className="flex-1 flex flex-col lg:flex-row gap-6 h-full overflow-hidden">
         {/* Fixed Height Table Container with Scroll */}
         <div className="flex-1 overflow-x-auto overflow-y-auto rounded-lg shadow-lg border border-gray-200">
           <table className="min-w-full divide-y divide-gray-200">
@@ -131,7 +132,7 @@ function MechanicalTable({ bot, setBots, bots }) {
           </table>
         </div>
 
-        <div className="w-full lg:w-1/3 p-4 bg-gray-50 rounded-xl shadow-inner border border-gray-200 flex flex-col justify-between">
+        <div className="w-full lg:w-1/3 p-4 bg-white rounded-xl shadow-lg border border-gray-200 flex flex-col justify-between">
           <h4 className="text-xl font-semibold mb-4 text-gray-800">Mechanical Metrics</h4>
           <div className="flex-1 flex flex-col items-center justify-center">
             <div className="text-center mb-4">
@@ -167,26 +168,8 @@ function MechanicalTable({ bot, setBots, bots }) {
           </div>
         </div>
       </div>
-      <div className="mt-0 flex justify-end space-x-3 mb-2 pr-6">
-        <button
-          onClick={handleClearRows}
-          className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 transition duration-150"
-        >
-          <svg className="-ml-1 mr-2 h-5 w-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-            <path fillRule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm6 0a1 1 0 012 0v6a1 1 0 11-2 0V8z" clipRule="evenodd"></path>
-          </svg>
-          Clear Rows
-        </button>
-        <button
-          onClick={handleAddRow}
-          className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition duration-150"
-        >
-          <svg className="-ml-1 mr-2 h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-            <path fillRule="evenodd" d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z" clipRule="evenodd" />
-          </svg>
-          Add Row
-        </button>
-      </div>
+      {/* The inconsistent button div has been replaced with the standard component */}
+      <TableActions onClear={handleClearRows} onAdd={handleAddRow} />
     </div>
   );
 }

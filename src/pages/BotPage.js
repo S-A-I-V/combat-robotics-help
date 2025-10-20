@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useOutletContext, Navigate } from 'react-router-dom';
 import ElectronicsTable from '../components/dashboard/ElectronicsTable';
 import MechanicalTable from '../components/dashboard/MechanicalTable';
+import BotStatsSheet from '../components/dashboard/BotStatsSheet'; // Import the new component
 
 function BotPage() {
   // Get shared state from the MainLayout using the context
@@ -20,26 +21,37 @@ function BotPage() {
     <main className="flex-1 p-8 flex flex-col overflow-hidden bg-gray-200 rounded-tl-lg">
       <div className="bg-white bg-opacity-95 p-4 rounded-xl shadow-2xl flex-1 flex flex-col overflow-hidden">
         <h2 className="text-3xl font-bold mb-6 text-gray-900">{selectedBot.name}</h2>
-        <div className="mb-6 flex space-x-4">
+        <div className="mb-6 flex space-x-4 border-b border-gray-200">
           <button
             onClick={() => setCurrentView('electronics')}
-            className={`py-2 px-5 rounded-full text-lg font-medium transition duration-300 ${
+            className={`py-2 px-4 font-medium transition duration-300 ${
               currentView === 'electronics'
-                ? 'bg-blue-600 text-white shadow-md'
-                : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                ? 'border-b-2 border-blue-600 text-blue-700'
+                : 'text-gray-500 hover:text-gray-700'
             }`}
           >
-            Electronics Components
+            Electronics
           </button>
           <button
             onClick={() => setCurrentView('mechanical')}
-            className={`py-2 px-5 rounded-full text-lg font-medium transition duration-300 ${
+            className={`py-2 px-4 font-medium transition duration-300 ${
               currentView === 'mechanical'
-                ? 'bg-blue-600 text-white shadow-md'
-                : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                ? 'border-b-2 border-blue-600 text-blue-700'
+                : 'text-gray-500 hover:text-gray-700'
             }`}
           >
-            Mechanical Components
+            Mechanical
+          </button>
+          {/* New Button for Bot Stats */}
+          <button
+            onClick={() => setCurrentView('stats')}
+            className={`py-2 px-4 font-medium transition duration-300 ${
+              currentView === 'stats'
+                ? 'border-b-2 border-blue-600 text-blue-700'
+                : 'text-gray-500 hover:text-gray-700'
+            }`}
+          >
+            Bot Stats
           </button>
         </div>
         <div className="flex-1 flex flex-col overflow-hidden">
@@ -56,6 +68,10 @@ function BotPage() {
               setBots={setBots}
               bots={bots}
             />
+          )}
+          {/* Conditionally render the new stats sheet */}
+          {currentView === 'stats' && (
+            <BotStatsSheet sheetUrl={selectedBot.statsSheetUrl} />
           )}
         </div>
       </div>

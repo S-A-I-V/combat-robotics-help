@@ -82,7 +82,7 @@ function BotSidebar({ bots, setBots, selectedBotId, setSelectedBotId }) {
         <p>This action cannot be undone.</p>
       </ConfirmationModal>
       
-      <aside className="w-64 bg-white p-6 border-r border-gray-200 shadow-md flex flex-col rounded-tr-lg">
+      <aside className="w-52 bg-white p-6 border-r border-gray-200 shadow-md flex flex-col rounded-tr-lg">
         <h2 className="text-xl font-semibold mb-4 text-gray-800">Your Bots</h2>
         <div className="flex-1 overflow-y-auto pr-2">
           {bots.length === 0 ? (
