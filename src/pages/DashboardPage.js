@@ -1,5 +1,6 @@
 import React from 'react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
+import CalculatorGrid from '../components/common/CalculatorGrid'; // <-- 1. IMPORT THE NEW COMPONENT
 
 // Mock data - in a real app, this would come from your state or an API
 const botsData = [
@@ -63,7 +64,7 @@ function DashboardPage() {
       </div>
 
       {/* Charts */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
         <div className="bg-white p-6 rounded-xl shadow-lg">
           <h3 className="font-semibold text-lg text-gray-800 mb-4">Bot Weight vs Components</h3>
           <ResponsiveContainer width="100%" height={300}>
@@ -103,9 +104,14 @@ function DashboardPage() {
           </ResponsiveContainer>
         </div>
       </div>
+      <div>
+        <h3 className="text-2xl font-bold mb-4 text-gray-900">
+          Essentials Guides & Calculators
+        </h3>
+        <CalculatorGrid />
+      </div>  
     </div>
   );
 }
 
 export default DashboardPage;
-
